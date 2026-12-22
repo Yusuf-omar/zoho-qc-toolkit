@@ -1,21 +1,20 @@
 {
   "manifest_version": 3,
   "name": "Zoho QC Grabber",
-  "version": "1.0.0",
-  "description": "Grabs leads from Zoho First Contact SLA and copies them to the clipboard for pasting into the QC tracker sheet.",
+  "version": "2.0.0",
+  "description": "Grabs leads and first contact times from Zoho. Works on First Contact SLA page and on individual Lead pages.",
   "action": {
-    "default_title": "📥 Grab Zoho Leads"
+    "default_title": "Zoho QC Grabber",
+    "default_popup": "popup.html"
   },
   "permissions": [
     "activeTab",
-    "scripting"
+    "scripting",
+    "storage"
   ],
   "host_permissions": [
     "https://*.zoho.com/*",
     "https://widgets-mavidenta.am-techsolutions.com/*",
     "https://*.am-techsolutions.com/*"
-  ],
-  "background": {
-    "service_worker": "background.js"
-  }
+  ]
 }

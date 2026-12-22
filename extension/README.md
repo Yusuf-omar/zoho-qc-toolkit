@@ -1,30 +1,53 @@
-# Zoho QC Grabber - Chrome Extension
+# Zoho QC Grabber - Chrome Extension v2
 
-Why this exists: the Zoho First Contact SLA page is a custom embedded widget on a different origin, so a plain bookmarklet can't reach it due to browser cross-origin rules. A tiny extension with the right `host_permissions` can.
+Extension for QC agents to grab leads and first-contact times from Zoho CRM.
+
+## What's new in v2
+
+- Popup UI instead of simple click action
+- **Two scraping modes**:
+  1. On First Contact SLA page → grab all 50 leads at once
+  2. On individual Lead page → extract first contact time from chat
+- Local storage to accumulate times across multiple leads
+- Export all collected times as TSV for pasting into Staging
 
 ## Installation (one-time, ~30 seconds)
 
-1. Open Chrome and go to `chrome://extensions/`
-2. Toggle **Developer mode** on (top-right corner)
+1. Open Chrome: `chrome://extensions/`
+2. Toggle **Developer mode** on (top-right)
 3. Click **Load unpacked**
 4. Select this `extension` folder
-5. Done — a toolbar icon appears (a puzzle piece or a gray square). Pin it for easy access.
+5. Pin the icon to the toolbar
 
 ## Usage
 
-1. Navigate to the Zoho First Contact SLA page.
-2. Click the extension icon in the toolbar.
-3. An alert says "تم نسخ X ليد".
-4. Open the tracker sheet, click A2, paste with `Cmd+V`.
+### Grabbing leads from the SLA list
+1. Open Zoho → Team Reports → First Contact SLA
+2. Click the extension icon
+3. Click **📥 Grab SLA Leads (50)**
+4. Paste into the Staging tab (Cmd+V on A2)
 
-## Why not a bookmarklet?
+### Collecting first contact times (one per lead)
+1. Open an individual Lead page in Zoho
+2. Click the extension icon
+3. Click **⏱️ Extract Contact Time**
+4. Repeat for each lead you need to check
+5. When done, click **📋 Export All to Clipboard**
+6. Paste into Staging below the SLA rows
+7. Click **🔄 Sync from Staging** in the Google Sheet
 
-Bookmarklets run in the top frame's origin. This page's data lives inside a cross-origin iframe (`widgets-mavidenta.am-techsolutions.com`), so the bookmarklet can't read it. An extension with matching `host_permissions` can inject into any frame.
+### Clearing collected times
+- Click **🗑️ Clear** when you want to reset
 
-## Permissions explained
+## Why an extension (not a bookmarklet)?
 
-- `activeTab`: only runs when you click the icon, never in the background.
-- `scripting`: needed to inject the scraper into the current tab.
-- `host_permissions` for `*.zoho.com` and `*.am-techsolutions.com`: lets the scraper reach the embedded widget.
+Zoho's SLA list is served inside a cross-origin iframe (`widgets-mavidenta.am-techsolutions.com`), so bookmarklets can't reach it. A Manifest V3 extension with matching `host_permissions` can.
 
-The extension does not transmit any data externally. All it does is read rows from the page and write to your local clipboard.
+## Permissions
+
+- `activeTab` - only runs when you click the icon
+- `scripting` - inject scrapers into the current page
+- `storage` - locally remember collected times across lead visits
+- Host permissions for `*.zoho.com` and `*.am-techsolutions.com` - access the embedded widgets
+
+No data leaves your machine. Everything stays in your browser.
