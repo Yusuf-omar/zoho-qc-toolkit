@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>QC Tools - Bookmarklets Installer</title>
+<style>
+  body {
+    font-family: -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 20px;
+    background: #f5f5f7;
+    color: #1d1d1f;
+    line-height: 1.7;
+  }
+  h1 { color: #0071e3; }
+  .card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  }
+  .bookmark {
+    display: inline-block;
+    background: #0071e3;
+    color: white !important;
+    padding: 12px 24px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 16px;
+    margin: 10px 5px;
+    cursor: move;
+  }
+  .bookmark:hover { background: #0077ed; }
+  .step {
+    background: #f9f9fb;
+    border-right: 4px solid #0071e3;
+    padding: 12px 16px;
+    margin: 10px 0;
+    border-radius: 4px;
+  }
+  code {
+    background: #f0f0f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 14px;
+  }
+  .warn {
+    background: #fff4e5;
+    border-right: 4px solid #ff9500;
+    padding: 12px 16px;
+    margin: 15px 0;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+
+<h1>🛡️ QC Tools - أدوات التثبيت</h1>
+
+<div class="card">
+<h2>📍 قبل البدء</h2>
+<p>تأكد أن شريط الإشارات المرجعية ظاهر في Chrome:</p>
+<div class="step">
+  اضغط <code>⌘ + Shift + B</code> (Mac) أو <code>Ctrl + Shift + B</code> (Windows)
+</div>
+</div>
+
+<div class="card">
+<h2>الزر الأول: سحب الليدز من Zoho</h2>
+<p>يستخدم في صفحة <b>Team Reports → First Contact SLA</b></p>
+
+<p><b>📌 اسحب الزر التالي إلى شريط الإشارات المرجعية:</b></p>
+
+<p style="text-align:center">
+<a class="bookmark" href="javascript:(function(){const a=document.querySelectorAll('tr');const t=new Date().toLocaleDateString('en-GB');let o='';let c=0;a.forEach(r=>{const l=r.querySelector('a[href*=%22/Leads/%22]');if(!l)return;const lnk=l.href;const ci=l.innerText.trim();const cells=Array.from(r.querySelectorAll('td')).map(td=>td.innerText.trim());const clt=cells[1]||'';const ct=cells[2]||'';const wt=cells[3]||'';const fc=cells[4]||'';const ev=[ct,wt,fc].find(v=>v&&v!=='%E2%80%94')||'';o+=['',lnk,ci,'','',t,clt,clt,'','',fc==='%E2%80%94'?'':fc,ev].join('%09')+'%0A';c++;});if(c===0){alert('%D9%84%D8%A7%20%D9%8A%D9%88%D8%AC%D8%AF%20%D9%84%D9%8A%D8%AF%D8%B2%20%D9%81%D9%8A%20%D9%87%D8%B0%D9%87%20%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9');return;}navigator.clipboard.writeText(o).then(()=>alert('%D8%AA%D9%85%20%D9%86%D8%B3%D8%AE%20'+c+'%20%D9%84%D9%8A%D8%AF.%20%D8%A7%D9%81%D8%AA%D8%AD%20%D8%A7%D9%84%D8%B4%D9%8A%D8%AA%20%D9%88%D8%A7%D8%B6%D8%BA%D8%B7%20Cmd+V'));})();">📥 Grab Zoho Leads</a>
+</p>
+
+<div class="step">
+  <b>الاستخدام:</b><br>
+  1. افتح Zoho → Team Reports → First Contact SLA<br>
+  2. فلتر على "No Action"<br>
+  3. اضغط الزر في شريط الإشارات المرجعية<br>
+  4. افتح الشيت واضغط <code>⌘ + V</code> في أول صف فاضي
+</div>
+</div>
+
+<div class="card">
+<h2>الزر الثاني: اختيار 10 عملاء Not Qualified</h2>
+<p>يستخدم في صفحة <b>Leads → Not Qualified</b> بعد الفلترة على اللغة</p>
+
+<p><b>📌 اسحب الزر التالي إلى شريط الإشارات المرجعية:</b></p>
+
+<p style="text-align:center">
+<a class="bookmark" style="background:#34c759" href="javascript:(function(){const boxes=document.querySelectorAll('input[type=%22checkbox%22]');let picked=0;for(let b of boxes){if(picked>=10)break;if(!b.checked&&b.offsetParent!==null){b.click();picked++;}}alert('%D8%AA%D9%85%20%D8%A7%D8%AE%D8%AA%D9%8A%D8%A7%D8%B1%20'+picked+'%20%D8%B9%D9%85%D9%8A%D9%84.%20%D8%A7%D8%B6%D8%BA%D8%B7%20Actions%20%D8%AB%D9%85%20Change%20Owner');})();">👥 Pick 10 Not Qualified</a>
+</p>
+
+<div class="step">
+  <b>الاستخدام:</b><br>
+  1. افتح Zoho → Leads → Not Qualified<br>
+  2. طبّق فلتر اللغة (عربي أو إنجليزي)<br>
+  3. اضغط الزر<br>
+  4. أول 10 عملاء يتم اختيارهم تلقائياً<br>
+  5. اضغط <b>Actions → Change Owner</b>
+</div>
+</div>
+
+<div class="warn">
+<b>⚠️ ملاحظة مهمة:</b> إذا لم يسمح Chrome بسحب الزر مباشرة، اضغط كليك يمين على الزر → <b>Bookmark this link / Add link to bookmarks</b>.
+</div>
+
+<div class="card">
+<h2>✅ للتأكد من التثبيت</h2>
+<p>افتح أي صفحة ويب عادية (مثل google.com) واضغط كل زر مرة واحدة:</p>
+<ul>
+  <li>الزر الأول يجب أن يظهر رسالة "لا يوجد ليدز في هذه الصفحة" — <b>هذا طبيعي</b> ومعناه أن الزر يعمل</li>
+  <li>الزر الثاني يجب أن يظهر رسالة "تم اختيار 0 عميل"</li>
+</ul>
+<p>بعد التأكد، الأزرار جاهزة للاستخدام الفعلي داخل Zoho.</p>
+</div>
+
+</body>
+</html>
